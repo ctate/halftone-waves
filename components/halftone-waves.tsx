@@ -29,21 +29,26 @@ export default function Component() {
           const centerX = x * gridSize
           const centerY = y * gridSize
           const distanceFromCenter = Math.sqrt(
-            Math.pow(centerX - canvas.width / 2, 2) + 
+            Math.pow(centerX - canvas.width / 2, 2) +
             Math.pow(centerY - canvas.height / 2, 2)
           )
           const maxDistance = Math.sqrt(
-            Math.pow(canvas.width / 2, 2) + 
+            Math.pow(canvas.width / 2, 2) +
             Math.pow(canvas.height / 2, 2)
           )
           const normalizedDistance = distanceFromCenter / maxDistance
-          
+
           const waveOffset = Math.sin(normalizedDistance * 10 - time) * 0.5 + 0.5
           const size = gridSize * waveOffset * 0.8
 
+          // Create colorful gradient based on position and time
+          const hue = (x / cols * 360 + y / rows * 180 + time * 30) % 360
+          const saturation = 70 + waveOffset * 30
+          const lightness = 50 + waveOffset * 20
+
           ctx.beginPath()
           ctx.arc(centerX, centerY, size / 2, 0, Math.PI * 2)
-          ctx.fillStyle = `rgba(255, 255, 255, ${waveOffset * 0.5})`
+          ctx.fillStyle = `hsla(${hue}, ${saturation}%, ${lightness}%, ${waveOffset * 0.8})`
           ctx.fill()
         }
       }
